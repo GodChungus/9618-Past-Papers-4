@@ -37,6 +37,7 @@ class Helicopter(Vehicle):
         self.__VerticalChange = VerticalChange  # This is an integer.
         self.__MaxHeight = MaxHeight  # This is an integer.
         self.__VerticalPosition = 0  # This is an integer.
+        self.__CurrentSpeed = 0  # This is an integer.
 
     def IncreaseSpeed(self):
         self.__VerticalPosition += self.__VerticalChange
@@ -46,3 +47,26 @@ class Helicopter(Vehicle):
         if self.__CurrentSpeed > self.__MaxSpeed:
             self.__CurrentSpeed = self.__MaxSpeed
         self.__HorizontalPosition += self.__CurrentSpeed
+
+    def GetVerticalPosition(self):
+        return self.__VerticalPosition
+
+
+def output_info(input_vehicle):
+    if isinstance(input_vehicle, Helicopter):
+        print(f'The vehicle is going at {input_vehicle.GetCurrentSpeed()} speed. It has a horizontal position '
+              f'of {input_vehicle.GetHorizontalPosition()}. It has a vertical position of '
+              f'{input_vehicle.GetVerticalPosition()}.')
+    else:
+        print(f'The vehicle is going at {input_vehicle.GetCurrentSpeed()} speed. It has a horizontal position '
+              f'of {input_vehicle.GetHorizontalPosition()}.')
+
+
+vehicle_1 = Vehicle("Tiger", 100, 20)
+vehicle_2 = Helicopter("Lion", 350, 40, 3, 100)
+vehicle_1.IncreaseSpeed()
+vehicle_1.IncreaseSpeed()
+output_info(vehicle_1)
+vehicle_2.IncreaseSpeed()
+vehicle_2.IncreaseSpeed()
+output_info(vehicle_2)

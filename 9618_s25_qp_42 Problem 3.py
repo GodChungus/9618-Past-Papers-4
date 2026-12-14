@@ -16,6 +16,9 @@ class Parrot(Animal):
         self.WingSpan = WingSpan  # This is an integer.
         self.NumberWords = NumberWords  # This is an integer.
 
+    def ChangeNumberWords(self, add_value):
+        self.NumberWords += add_value
+
     def Description(self):
         return (f'The animal\'s name is {self.Name}, it makes a {self.Sound}, its size is '
                 f'{self.Size}, and its intelligence level is {self.Intelligence}. It has a '
@@ -41,7 +44,7 @@ nightEyes = Wolf(100, "Nighteyes", "Howl", 8, 7)
 copper = Animal("Copper", "Neigh", 10, 6)
 
 nightEyes.SetTerritorySize(-20)
-chewie.NumberWords += 2
+chewie.ChangeNumberWords(2)
 
 print(chewie.Description())
 print(nightEyes.Description())
