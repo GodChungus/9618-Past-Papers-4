@@ -42,7 +42,6 @@ def CalculateValue(player_hand):
     return score
 
 
-
 card1 = Card(1, 'red')
 card2 = Card(2, 'red')
 card3 = Card(3, 'red')
